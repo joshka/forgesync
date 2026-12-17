@@ -104,3 +104,9 @@ further automatic checks or release gates, measure complete cold and warm workfl
 explain the coverage gained. See [release guidance](docs/releasing.md) for the routine policy,
 smoke-test expectations, and the [CI cache experiment](docs/ci-cache-experiment.md) that selected
 the current gate.
+
+## GitHub Actions
+
+- GitHub Actions are locked in `.github/workflows/actions.lock`. After changing any `uses:`, run
+  `gh actions-lock` and commit both files. See `docs/github-actions.md`. Never edit or delete the
+  lockfile by hand.

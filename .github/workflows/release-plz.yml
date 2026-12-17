@@ -18,7 +18,7 @@ jobs:
       pull-requests: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -28,6 +28,9 @@ jobs:
           command: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Crates released together depend on each other's new versions, which are always newer than
+          # the minimum age in .cargo/config.toml.
+          CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE: allow
 
   release-pr:
     needs: release
@@ -42,7 +45,7 @@ jobs:
     outputs:
       ref: ${{ fromJSON(steps.release-plz.outputs.pr || '{}').head_branch }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false

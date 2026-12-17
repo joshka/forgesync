@@ -28,10 +28,11 @@ jobs:
             binary: forgesync.exe
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.tag }}
-      - uses: actions/setup-python@v7
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.x"
       - name: Validate version tag
@@ -57,7 +58,7 @@ jobs:
           --target ${{ matrix.target }}
           --tag "$RELEASE_TAG"
           --output dist
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: forgesync-${{ matrix.target }}
           path: dist/*
@@ -71,10 +72,11 @@ jobs:
     env:
       RELEASE_TAG: ${{ inputs.tag }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.tag }}
-      - uses: actions/download-artifact@v8
+          persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
         with:
           path: dist
           merge-multiple: true
