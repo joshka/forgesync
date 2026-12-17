@@ -23,7 +23,7 @@ jobs:
         with:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
-      - name: Select pinned toolchain
+      - name: Select toolchain
         run: rustup show active-toolchain
       # Dependency artifacts only; workspace crates are always rebuilt from the checked-out source.
       - uses: Swatinem/rust-cache@v2.9.2
