@@ -26,7 +26,7 @@ jobs:
       - name: Select toolchain
         run: rustup show active-toolchain
       # Dependency artifacts only; workspace crates are always rebuilt from the checked-out source.
-      - uses: Swatinem/rust-cache@v2.9.2
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           prefix-key: ci-v1
           key: fast

@@ -68,7 +68,7 @@ jobs:
           persist-credentials: false
       - name: Select toolchain
         run: rustup show active-toolchain
-      - uses: Swatinem/rust-cache@v2.9.2
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           prefix-key: ci-experiment-v1
           key: ${{ matrix.gate }}
