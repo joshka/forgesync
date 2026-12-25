@@ -351,13 +351,12 @@ dependencies and workflow actions already resolve to their latest stable release
 `crypto-common 0.1.6` with `generic-array 0.14.9`; forcing `crypto-common 0.1.7` requires an exact
 `generic-array 0.14.7`, and a normal update restores Cargo's preferred pair.
 
-Dependabot checks Cargo and GitHub Actions weekly, groups each ecosystem's updates, and applies a
-seven-day cooldown. Cargo uses `increase-if-necessary` so compatible updates preserve manifest
-requirements while newer incompatible releases can propose requirement changes. Existing security
-updates remain enabled and are exempt from the version-update cooldown.
+Renovate groups compatible Cargo and GitHub Actions updates and applies a seven-day cooldown.
+Compatible Cargo updates change only the lockfile, while newer incompatible releases can propose
+requirement changes. Security updates are exempt from the cooldown.
 
 Local validation passes: 41 focused process cases, all 542 workspace unit/integration/documentation
 cases, Clippy with warnings denied, nightly formatting, the CLI-only build, Rustdoc, workflow lint,
 and Dependabot YAML checks. Cargo outdated reports no pending workspace dependency updates; Cargo
 audit with `--deny yanked` reports no vulnerabilities or yanked packages. The next maintenance
-action is to review the scheduled Dependabot PRs; the CI follow-up remains tracked separately.
+action is to review the open Renovate PRs; the CI follow-up remains tracked separately.
