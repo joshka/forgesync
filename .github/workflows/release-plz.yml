@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Publish reviewed releases with crates.io OIDC
-        uses: release-plz/action@v0.5.139
+        uses: release-plz/action@v0.5.149
         with:
           command: release
         env:
@@ -51,7 +51,7 @@ jobs:
           persist-credentials: false
       - name: Prepare versions and changelogs
         id: release-plz
-        uses: release-plz/action@v0.5.139
+        uses: release-plz/action@v0.5.149
         with:
           command: release-pr
         env:
