@@ -59,7 +59,7 @@ jobs:
       fail-fast: false
       matrix:
         gate: ${{ inputs.gate == 'all' && fromJSON('["check","smoke","tests","clippy","docs","minimal","fast","focused"]') || fromJSON(format('["{0}"]', inputs.gate)) }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       CARGO_INCREMENTAL: "0"
     steps:
